@@ -1,6 +1,7 @@
 """Command-line interface for textstats."""
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -15,6 +16,11 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         help="text file to inspect (reads standard input when omitted)",
     )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="format the statistics as a JSON object",
+    )
     return parser
 
 
@@ -27,9 +33,16 @@ def main() -> int:
         return 1
 
     stats = analyze(text)
-    print(f"lines: {stats.lines}")
-    print(f"words: {stats.words}")
-    print(f"characters: {stats.characters}")
+    if args.json:
+        print(json.dumps({
+            "lines": stats.lines,
+            "words": stats.words,
+            "characters": stats.characters,
+        }, sort_keys=True))
+    else:
+        print(f"lines: {stats.lines}")
+        print(f"words: {stats.words}")
+        print(f"characters: {stats.characters}")
     return 0
 
 

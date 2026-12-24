@@ -10,7 +10,10 @@ Run directly from a checkout:
 ```bash
 PYTHONPATH=src python -m textstats.cli README.md
 printf 'one two\nthree\n' | PYTHONPATH=src python -m textstats.cli
+PYTHONPATH=src python -m textstats.cli --json README.md
 ```
+
+Use `--json` when the counts need to be consumed by another program.
 
 Install as a console script with:
 
