@@ -29,3 +29,6 @@ jobs:
       - name: Run slugger tests
         working-directory: projects/slugger
         run: PYTHONPATH=src python -m unittest discover -s tests -v
+      - name: Run csvpeek tests
+        working-directory: projects/csvpeek
+        run: PYTHONPATH=src python -m unittest discover -s tests -v
