@@ -29,3 +29,6 @@ jobs:
       - name: Run slugger tests
         working-directory: projects/slugger
         run: PYTHONPATH=src python -m unittest discover -s tests -v
+      - name: Run jlstats tests
+        working-directory: projects/jlstats
+        run: PYTHONPATH=src python -m unittest discover -s tests -v
