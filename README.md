@@ -30,6 +30,10 @@ The project uses only the Python standard library. Run the tests with:
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
+Tests run automatically on every push to `main` and on pull requests for
+Python 3.9 through 3.13. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and
+pull request guidance.
+
 ## License
 
 MIT
